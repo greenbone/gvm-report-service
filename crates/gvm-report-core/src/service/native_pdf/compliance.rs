@@ -1044,7 +1044,11 @@ fn compliance_value(value: &crate::domain::report_model::ComplianceSummary) -> O
 }
 
 fn compliance_percentage(yes: usize, total: usize) -> Option<f64> {
-    (total > 0).then(|| yes as f64 / total as f64 * 100.0)
+    if total == 0 {
+        None
+    } else {
+        Some(yes as f64 / total as f64 * 100.0)
+    }
 }
 
 fn sum_host_values(rows: &[(String, [String; 5])], index: usize) -> String {
